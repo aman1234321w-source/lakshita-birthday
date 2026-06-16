@@ -1,0 +1,6 @@
+{
+  "name": "Happy Birthday Lakshita!",
+  "description": "A beautiful, modern, and interactive single-page birthday celebration website for Lakshita with cake, burning candles, and festive animations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

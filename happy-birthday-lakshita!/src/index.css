@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Fredoka:wght@300..700&family=Quicksand:wght@400..700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Quicksand", ui-sans-serif, system-ui, sans-serif;
+  --font-bubbly: "Fredoka", sans-serif;
+  --font-cursive: "Caveat", cursive;
+  
+  --color-cake-pink: #ffb7b2;
+  --color-cake-yellow: #ffdac1;
+  --color-cake-blue: #b5ead7;
+  --color-cake-purple: #e2f0cb;
+}
+
+@layer utilities {
+  /* Flickering candle flame */
+  .animate-flicker {
+    animation: flame-flicker 1.2s ease-in-out infinite alternate;
+  }
+  
+  .animate-flicker-slow {
+    animation: flame-flicker 1.8s ease-in-out infinite alternate;
+    animation-delay: 0.2s;
+  }
+  
+  .animate-flicker-fast {
+    animation: flame-flicker 0.8s ease-in-out infinite alternate;
+    animation-delay: -0.3s;
+  }
+
+  /* Gentle vertical floating */
+  .animate-float {
+    animation: gentle-float 6s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: gentle-float 8s ease-in-out infinite;
+    animation-delay: 1.5s;
+  }
+
+  /* Spin-slow decoration */
+  .animate-spin-slow {
+    animation: spin 20s linear infinite;
+  }
+
+  /* Text shimmer */
+  .animate-text-shimmer {
+    background-size: 200% auto;
+    animation: text-shimmer 3s linear infinite;
+  }
+}
+
+@keyframes flame-flicker {
+  0% {
+    transform: scale(1) rotate(-1deg);
+    opacity: 0.95;
+    filter: drop-shadow(0 0 4px rgba(255,165,0,0.6));
+  }
+  20% {
+    transform: scale(1.05, 0.95) rotate(1deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(255,140,0,0.8));
+  }
+  40% {
+    transform: scale(0.95, 1.05) rotate(-2deg);
+    opacity: 0.9;
+    filter: drop-shadow(0 0 3px rgba(255,165,0,0.5));
+  }
+  60% {
+    transform: scale(1.02, 0.98) rotate(1.5deg);
+    opacity: 0.98;
+    filter: drop-shadow(0 0 5px rgba(255,140,0,0.7));
+  }
+  80% {
+    transform: scale(0.97, 1.03) rotate(-1deg);
+    opacity: 0.92;
+    filter: drop-shadow(0 0 4px rgba(255,165,0,0.6));
+  }
+  100% {
+    transform: scale(1.03, 1.02) rotate(2deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 7px rgba(255,69,0,0.9));
+  }
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
+
+@keyframes text-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Custom Hide Scrollbar classes */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
